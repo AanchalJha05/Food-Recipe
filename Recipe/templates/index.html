@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Submission Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-sizing: border-box;
+            margin-bottom: 40px;
+        }
+        .card h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-group input[type="file"] {
+            padding: 5px 0;
+        }
+        .form-group button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .form-group button:hover {
+            background-color: #45a049;
+        }
+        /* Table Styles */
+        .table-container {
+            background-color: #fff;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        table th, table td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+        }
+        table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        table img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Recipe Form -->
+    <div class="card">
+        <h2>Add Your Recipe</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="Recipe_Name">Recipe Name:</label>
+                <input type="text" id="Recipe_Name" name="Recipe_name" required>
+            </div>
+            <div class="form-group">
+                <label for="Recipe_Description">Recipe Description:</label>
+                <textarea id="Recipe_Description" name="Recipe_Description" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="Recipe_Image">Recipe Image:</label>
+                <input type="file" id="Recipe_Image" name="Recipe_Image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <button type="submit">Submit Recipe</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Recipe Display Table -->
+    <div class="table-container">
+        <h2 style="text-align:center;">Recipe List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>Recipe Name</th>
+                    <th>Description</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                   
+                </tr>
+            </thead>
+            <tbody>
+                {% for recipe in Recipe_view %}
+                <tr>
+                    <td scope="row">{{forloop.counter}}</td>
+                    <td>{{ recipe.Recipe_name }}</td> <!-- leave blank for your model field -->
+                    <td>{{ recipe.Recipe_Description}}</td>
+                    <td><img src="/media/{{ recipe.Recipe_Image}}"></td>
+                    <td>
+                        <a href ={% url 'delete_recipe' recipe.id %} class="btn btn-danger">Delete</a>
+                         <a href={% url 'update_recipe' recipe.id %} class="btn btn-success">Update</a>
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
